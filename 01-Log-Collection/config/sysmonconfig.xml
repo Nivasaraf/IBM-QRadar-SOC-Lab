@@ -1,0 +1,31 @@
+
+<Sysmon schemaversion="4.91">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <DnsLookup>false</DnsLookup>
+
+  <EventFiltering>
+    <RuleGroup name="SOC Lab Process Monitoring" groupRelation="or">
+      <ProcessCreate onmatch="include">
+        <Image condition="end with">\cmd.exe</Image>
+        <Image condition="end with">\powershell.exe</Image>
+        <Image condition="end with">\pwsh.exe</Image>
+        <Image condition="end with">\whoami.exe</Image>
+        <Image condition="end with">\net.exe</Image>
+        <Image condition="end with">\notepad.exe</Image>
+      </ProcessCreate>
+
+      <!-- Event ID 5: Allow only a nonexistent test process -->
+      <ProcessTerminate onmatch="include">
+        <Image condition="is">C:\Sysmon\NeverRun_Process.exe</Image>
+      </ProcessTerminate>
+    </RuleGroup>
+
+    <RuleGroup name="SOC Lab Network Monitoring" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <Image condition="end with">\powershell.exe</Image>
+        <Image condition="end with">\pwsh.exe</Image>
+        <Image condition="end with">\curl.exe</Image>
+      </NetworkConnect>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>
